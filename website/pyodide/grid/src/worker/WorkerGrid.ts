@@ -137,9 +137,7 @@ export default class WorkerGrid {
             scale: this.scale,
             cells: this.cells.slice(),
             palette: [...this.colors],
-            text: [...this.labels.values()]
-                .filter(({ text }) => text !== '')
-                .map((label) => ({ ...label }))
+            text: [...this.labels.values()].filter(({ text }) => text !== '').map((label) => ({ ...label }))
         };
     }
 
