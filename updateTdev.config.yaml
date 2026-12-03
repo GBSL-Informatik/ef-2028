@@ -28,6 +28,8 @@ trackedElements:
     dst: src/theme/Admonition/
   - src: src/theme/CodeBlock/
     dst: src/theme/CodeBlock/
+  - src: packages/hfr/github-cms/
+    dst: packages/hfr/github-cms/
   - src: packages/tdev/
     dst: packages/tdev
     ignore:
