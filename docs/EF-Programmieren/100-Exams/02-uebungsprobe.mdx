@@ -134,7 +134,7 @@ import CodeBlock from '@theme/CodeBlock';
    nums.pop(0)
    print(nums)
    ```
-   <Answer type="string" solution="[2, 3]" id="a7cb9f54-22a7-4b15-b58c-139ad60928b9" />
+   <Answer type="string" solution="2,3" sanitizer={(val) => val.toLowerCase().replace(/\[|\]|\s/g, '').replace(';',',')} id="a7cb9f54-22a7-4b15-b58c-139ad60928b9" />
 
 3. \[Schriftlich] Erklären Sie in eigenen Worten, wie in Python eine Liste abgespeichert wird. Gehen Sie auch darauf ein, wie das Hinzufügen oder Entfernen von Listen-Elementen funktioniert.
 
