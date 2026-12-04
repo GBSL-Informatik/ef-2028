@@ -1,3 +1,121 @@
 ---
 page_id: 97cf09be-b833-4c44-9794-032b24053dbf
 ---
+
+# 7. Rekursion
+
+Die Informatik bedient sich zwar oft mathematischer Sprachelemente, interpretiert diese aber gerade beim Programmieren verschieden:
+
+```py live_py slim
+a = 5
+a = a + 1
+print(a)
+```
+
+In der Mathematik würde Zeile 2 als Gleichung betrachtet, die offensichtlich nicht stimmt $5 \neq 5 + 1$. Das Beispiel zeigt aber auf, dass beim Programmieren **Rückbezüge** auf sich selber möglich sind - für die Zuweisung von `a` wird `a` selbst verwendet.
+
+Dieses Konzept kann auch bei Unterprogrammen angewandt werden:
+
+```py live_py slim
+from turtle import *
+
+def stern(n):
+    forward(100)
+    left(360 / 5)
+    if n < 5:
+        stern(n + 1)
+
+stern(0)
+```
+
+Ein Unterprogramm kann sich selber aufrufen. Das ergibt im Normalfall eine unendliche Wiederholung, so dass das Programm abstürzt. Wird das Unterprogramm jedoch jedesmal mit einem veränderten Parameter aufgerufen, so kann eine **Abbruchbedingung** erstellt werden, welche angibt, ob das Unterprogramm erneut aufgerufen werden soll oder nicht.
+
+## Beispiel
+
+Im folgenden Programm wird ein einfacher binärer Baum gezeichnet:
+
+![](images/52-tree-n1.svg)
+
+```py live_py slim
+from turtle import *
+
+left(90)
+def baum(grösse):
+    forward(grösse)
+    left(45)
+    forward(grösse / 2)
+    backward(grösse / 2)
+    right(90)
+    forward(grösse / 2)
+    backward(grösse / 2)
+    left(45)
+baum(40)
+```
+
+Diesen Baum können wir nun so umbauen, dass jeder Ast auch wieder ein binärer Baum ist:
+
+![](images/52-tree-n2.svg)
+
+
+```py live_py slim
+from turtle import *
+
+left(90)
+def baum(grösse):
+    if grösse < 5:
+        forward(grösse)
+    else:
+        forward(grösse)
+        left(45)
+        baum(grösse / 2)
+        backward(grösse / 2)
+        right(90)
+        baum(grösse / 2)
+        backward(grösse / 2)
+        left(45)
+baum(100) 
+```
+
+Bemerken Sie, dass eine Abbruchbedingung eingefügt wurde - falls die grösse kleiner als 5 ist, wird nur eine Strecke gezeichnet, andernfalls ein ganzer Baum.
+
+## Koch Kurve
+
+:::aufgabe
+<Answer type="state" webKey="ed83c1e8-9552-4c00-8119-2170df88cacd" />
+
+Eine Koch-Kurve ist wie folgt aufgebaut:
+
+![](images/52-koch.svg)
+
+wobei ein einzelnes Element wie folgt aussieht:
+
+![](images/52-koch-angles.jpg)
+
+```py live_py title=koch.py id=16486559-3037-48b9-958f-96dc44c50173
+from turtle import *
+
+
+```
+
+⭐️ Zusatz: Zeichnen Sie ein Sechseck bestehend aus 6 Koch-Kurven.
+
+:::
+
+
+## ⭐️ Pythagorasbaum
+
+Versuchen Sie, einen rekursiven Pythagoras-Baum zu zeichnen.
+
+![Ein Pythagorasbaum](images/010-pythagoras-tree.png)
+
+:::aufgabe[Pythagorasbaum]
+<Answer type="state" webKey="cf0b2b26-f5d9-493c-81d1-0d00bfa7dcb7" />
+
+```py live_py title="pythagoras.py" id="90d2c2c3-004c-433d-9445-8c225b51b5ae"
+from turtle import *
+
+```
+:::
+
+Weitere Inspirationen für Fraktale
+👉 https://natureofcode.com/book/chapter-8-fractals/
