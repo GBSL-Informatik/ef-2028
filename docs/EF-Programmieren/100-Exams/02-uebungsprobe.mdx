@@ -14,131 +14,131 @@ import CodeBlock from '@theme/CodeBlock';
 
 1. [Schriftlich] Ein Programm soll auf der Konsole Rechtecke erzeugen, wobei die Breite und die Höhe variabel konfigurierbar sein soll.  
     Verschiedene Konfigurationen der Ausgabe.
-    :::::cards
-    __0 x 0__
+   :::::cards
+   __0 x 0__
 
-    ```
-    ::::
-    ::::
-    ```
+   ```
+   ::::
+   ::::
+   ```
 
-    ::br
-    __1 x 1__
+   ::br
+   __1 x 1__
 
-    ```
-    ::=::
-    || ||
-    ::=::
-    ```
-    ::br
-    __5 x 3__
+   ```
+   ::=::
+   || ||
+   ::=::
+   ```
+   ::br
+   __5 x 3__
 
-    ```
-    ::=====::
-    ||     ||
-    ||     ||
-    ||     ||
-    ::=====::
-    ```
-    :::::
-    Erstellen Sie einen Top-Down Entwurf der Funktion `rechteck`.  
-    <Solution standalone id="8be30fc9-eab9-4eba-9cb3-c3f331f92bde">
-        ```mermaid
-        graph TD
-            A[Rechteck] --> B[Zeichne durchgehende Zeile]
-            A --> C[Zeichne Rand-Zeilen]
-        ```
-    </Solution>
+   ```
+   ::=====::
+   ||     ||
+   ||     ||
+   ||     ||
+   ::=====::
+   ```
+   :::::
+   Erstellen Sie einen Top-Down Entwurf der Funktion `rechteck`.  
+   <Solution standalone id="8be30fc9-eab9-4eba-9cb3-c3f331f92bde">
+       ```mermaid
+       graph TD
+           A[Rechteck] --> B[Zeichne durchgehende Zeile]
+           A --> C[Zeichne Rand-Zeilen]
+       ```
+   </Solution>
 
 2. \[Schriftlich] Geben Sie jeweils die Ausgabe an:
 
-    a. 
+   a. 
 
-        ```py
-        def f1():
-        x = 15
-        print(x)
-        x = 12
-        f1()
-        ````
+   ```py
+   def f1():
+       x = 15
+       print(x)
+   x = 12
+   f1()
+   ```
 
-        <Answer type="string" id="50550a3f-dd27-4762-a876-a9d1f83d5da9" solution="15" />
+   <Answer type="string" id="50550a3f-dd27-4762-a876-a9d1f83d5da9" solution="15" />
 
-    b. 
+   b. 
 
-        ```py
-        x = 12
-        def f1(a):
-            print(x + a)
+   ```py
+   x = 12
+   def f1(a):
+       print(x + a)
 
-        x = 20
-        f1(2)
-        ```
+   x = 20
+   f1(2)
+   ```
 
-        <Answer type="string" solution="22" id="42e3f5e4-dffe-4dab-8b3b-604334d951e1" />
+   <Answer type="string" solution="22" id="42e3f5e4-dffe-4dab-8b3b-604334d951e1" />
 
-    c.
+   c.
 
-        ```py
-        x = 5
-        def f1():
-            global x
-            x = 4
+   ```py
+   x = 5
+   def f1():
+       global x
+       x = 4
 
-        def f2(a, b):
-            return a + b + x
+   def f2(a, b):
+       return a + b + x
 
-        f1()
-        total = f2(1, 2)
-        print(total)
-        ```
+   f1()
+   total = f2(1, 2)
+   print(total)
+   ```
 
-        <Answer type="string" solution="7" id="a1339918-a0af-412b-bc40-5686065553a2" />
+   <Answer type="string" solution="7" id="a1339918-a0af-412b-bc40-5686065553a2" />
 
-    d.
+   d.
 
-        ```py
-        def f1(list_in):
-            list_in.append(9)
-            return id(list_in)
+   ```py
+   def f1(list_in):
+       list_in.append(9)
+       return id(list_in)
 
-        nums = [1, 2, 3]
+   nums = [1, 2, 3]
 
-        if id(nums) == f1(nums):
-            print('Jabba')
-        else:
-            print('Bazinga')
-        print(nums)
-        ```
+   if id(nums) == f1(nums):
+       print('Jabba')
+   else:
+       print('Bazinga')
+   print(nums)
+   ```
 
-        <Answer type="text" monospace hideToolbar id="c542de25-0e7e-4102-9839-a4d66b46bea4" />
+   <Answer type="text" monospace hideToolbar id="c542de25-0e7e-4102-9839-a4d66b46bea4" />
 
-        <Solution standalone id="328c2de4-68a9-4dac-b488-216a7862d7f6">
+   <Solution standalone id="328c2de4-68a9-4dac-b488-216a7862d7f6">
 
-        ```
-        Jabba
-        [1, 2, 3, 9]
-        ```
+   ```
+   Jabba
+   [1, 2, 3, 9]
+   ```
 
-        </Solution>
+   </Solution>
 
-    e. 
+   e. 
 
-        ```py
-        def f1(list_in):
-            list_in = []
+   ```py
+   def f1(list_in):
+       list_in = []
 
-        nums = [1, 2, 3]
+   nums = [1, 2, 3]
 
-        f1(nums)
-        nums.pop(0)
-        print(nums)
-        ```
-        <Answer type="string" solution="[2, 3]" id="a7cb9f54-22a7-4b15-b58c-139ad60928b9" />
+   f1(nums)
+   nums.pop(0)
+   print(nums)
+   ```
+   <Answer type="string" solution="[2, 3]" id="a7cb9f54-22a7-4b15-b58c-139ad60928b9" />
 
 3. \[Schriftlich] Erklären Sie in eigenen Worten, wie in Python eine Liste abgespeichert wird. Gehen Sie auch darauf ein, wie das Hinzufügen oder Entfernen von Listen-Elementen funktioniert.
 
-    <Answer type="text" id="acaeb9fc-021d-4e9a-97c1-99be8507aa43" />
+   <Answer type="text" id="acaeb9fc-021d-4e9a-97c1-99be8507aa43" />
 
 ---
 
