@@ -5,10 +5,10 @@
     {
       "id": "TDEV-STANDALONE-DRAWING",
       "type": "rectangle",
-      "x": 0,
-      "y": 0,
-      "width": 400,
-      "height": 300,
+      "x": 38.74527276293941,
+      "y": 58.652174,
+      "width": 295.5532561205931,
+      "height": 450.0507336475316,
       "strokeColor": "#1e1e1ea1",
       "backgroundColor": "transparent",
       "fillStyle": "solid",
@@ -18,7 +18,7 @@
       "opacity": 100,
       "locked": true,
       "version": 2,
-      "versionNonce": 22820238,
+      "versionNonce": 22820239,
       "index": "a0",
       "isDeleted": false,
       "angle": 0,
@@ -28,7 +28,11 @@
       "roundness": null,
       "boundElements": [],
       "updated": 1796373386682,
-      "link": null
+      "link": null,
+      "customData": {
+        "exportPadding": 4,
+        "scale": 4
+      }
     },
     {
       "id": "1g8Fr4-MiBd9a3QSQkfqO",
