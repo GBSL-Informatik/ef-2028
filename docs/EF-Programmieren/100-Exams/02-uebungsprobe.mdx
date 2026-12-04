@@ -147,10 +147,10 @@ import CodeBlock from '@theme/CodeBlock';
 import zahlenRatenLsg from '!!raw-loader!./assets/zahlen-raten-lsg.py';
 import zahlenRaten from '!!raw-loader!./assets/zahlen-raten.py';
 
+1. \[Praktisch]:
+   Schreiben Sie das entsprechende Programm namens __rectangle.py__ zu dem in (1) erzeugten Top-Down Entwurf.
+   Für folgende Aufrufe der Funktion `rectangle` soll rechtsstehende Ausgabe erzeugt werden:
 
-1. \[Praktisch]: <Answer type="state" id="5fc89338-7a9e-41bb-97d1-472772c811de" inline />
-    Schreiben Sie das entsprechende Programm namens __rectangle.py__ zu dem in (1) erzeugten Top-Down Entwurf.
-    Für folgende Aufrufe der Funktion `rectangle` soll rechtsstehende Ausgabe erzeugt werden:  
    :::::cards
    **Eingabe:**
    ```py
@@ -217,15 +217,15 @@ import zahlenRaten from '!!raw-loader!./assets/zahlen-raten.py';
 
 2. Code Umschreiben  
    Das Programm __zahlen_raten.py__  ist in sog. Spaghetti-Code geschrieben - es werden überall globale Variablen verwendet.
-    1. Beschreiben Sie, was das Programm macht.
-        <Answer type="text" id="1d3ee213-3f0f-4bd6-93d2-11ab6bf545d3" />
-    2. Bauen Sie den Code so um, dass statt der globalen Variablen Funktionsparameter und Rückgabewerte verwendet werden, ohne dabei die Funktionalität des Programms zu verändern.
-        <CodeBlock language="py" showLineNumbers metastring="live_pyo id=927ec73f-2e16-4057-8d7b-4d72eebcf916 title=zahlen--raten.py maxLines=45">
-            {zahlenRaten}
-        </CodeBlock>
+   1. Beschreiben Sie, was das Programm macht.
+       <Answer type="text" id="1d3ee213-3f0f-4bd6-93d2-11ab6bf545d3" />
+   2. Bauen Sie den Code so um, dass statt der globalen Variablen Funktionsparameter und Rückgabewerte verwendet werden, ohne dabei die Funktionalität des Programms zu verändern.
+       <CodeBlock language="py" showLineNumbers metastring="live_pyo id=927ec73f-2e16-4057-8d7b-4d72eebcf916 title=zahlen--raten.py maxLines=45">
+           {zahlenRaten}
+       </CodeBlock>
 
-        <Solution standalone id="81940967-6d54-47ab-93a1-2eb9a93428e9">
-            <CodeBlock language="py" showLineNumbers metastring="live_pyo slim title=zahlen--raten.py">
-            {zahlenRatenLsg}
-            </CodeBlock>
-        </Solution>
+       <Solution standalone id="81940967-6d54-47ab-93a1-2eb9a93428e9">
+           <CodeBlock language="py" showLineNumbers metastring="live_pyo slim title=zahlen--raten.py">
+           {zahlenRatenLsg}
+           </CodeBlock>
+       </Solution>
