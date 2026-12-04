@@ -16,17 +16,61 @@ In der Mathematik würde Zeile 2 als Gleichung betrachtet, die offensichtlich ni
 
 Dieses Konzept kann auch bei Unterprogrammen angewandt werden:
 
+::::cards
 ```py live_py slim
 from turtle import *
 
-def stern(n):
+def stern(n = 5):
+    if n == 0:
+        return
     forward(100)
-    left(360 / 5)
-    if n < 5:
-        stern(n + 1)
+    left(2 * 360 / 5)
+    stern(n - 1)
 
-stern(0)
+stern()
 ```
+
+:::note{.compactDeflist}
+Z3
+: Funktionsdefinition mit Parameter `n` und Standardwert 5.
+Z4
+: **Abbruchbedingung:** falls `n` Null ist, so wird nichts weiteres ausgeführt
+Z6-7
+: Stern wird gezeichnet
+Z8
+: **Rekursion:** Hier ruft sich die Funktion selbst auf, wobei der Parameter `n` um eins reduziert wird.
+:::
+
+![](./images/recursion-star.webp)
+
+::br
+
+```py live_py slim
+from turtle import *
+
+def stern(n = 5):
+    if n == 0:
+        return
+    stern(n - 1)
+    forward(100)
+    left(2 * 360 / 5)
+
+stern()
+```
+
+:::note
+Z3
+: Funktionsdefinition mit Parameter `n` und Standardwert 5.
+Z4
+: **Abbruchbedingung:** falls `n` Null ist, so wird nichts weiteres ausgeführt
+Z6
+: **Rekursion:** Hier ruft sich die Funktion selbst auf, wobei der Parameter `n` um eins reduziert wird.
+Z7-8
+: Stern wird gezeichnet
+:::
+
+&#x20; ![](./images/recursion-star-v2.webp)
+::::
 
 Ein Unterprogramm kann sich selber aufrufen. Das ergibt im Normalfall eine unendliche Wiederholung, so dass das Programm abstürzt. Wird das Unterprogramm jedoch jedesmal mit einem veränderten Parameter aufgerufen, so kann eine **Abbruchbedingung** erstellt werden, welche angibt, ob das Unterprogramm erneut aufgerufen werden soll oder nicht.
 
