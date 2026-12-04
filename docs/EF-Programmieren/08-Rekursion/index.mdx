@@ -72,9 +72,39 @@ Z7-8
 ![](./images/recursion-star-v2.webp)
 ::::
 
-Ein Unterprogramm kann sich selber aufrufen. Das ergibt im Normalfall eine unendliche Wiederholung, so dass das Programm abstürzt. Wird das Unterprogramm jedoch jedesmal mit einem veränderten Parameter aufgerufen, so kann eine **Abbruchbedingung** erstellt werden, welche angibt, ob das Unterprogramm erneut aufgerufen werden soll oder nicht.
+**Zentral** bei rekursiven Programmen: irgendwann müssen sie den Selbstaufruf stoppen - wie bei einer `while`-Schleife gibt es sonst eine Endlosschleife.
 
-## Beispiel
+:::tip[Rekursive Funktionen]
+Rekursive Funktionen brauchen:
+
+- eine Abbruchbedingung
+
+- min. ein Parameter, der bei jedem rekursiven Selbstaufruf verändert wird
+:::
+
+## Beispiele
+
+### Fibonacci-Folge
+
+> Die **Fibonacci-Folge** ist die unendliche Folge natürlicher Zahlen, die mit zweimal der Zahl 1 beginnt und bei der jede weitere Zahl die Summe der beiden ihr vorangehenden Zahlen ist.
+>
+> $$
+> 1, 1, 2, 3, 5, 8, 13, ...
+> $$
+>
+> Die darin enthaltenen Zahlen heissen **Fibonacci-Zahlen.** Benannt ist die Folge nach [Leonardo Fibonacci](https://de.wikipedia.org/wiki/Leonardo_Fibonacci "Leonardo Fibonacci"), der damit im Jahr 1202 das Wachstum einer Kaninchenpopulation beschrieb.[^1]
+
+Als Python-Programm sieht dies wie folgt aus:
+
+```py live_py slim
+def fib(n):
+    if n == 1:
+        return 1
+    if n == 2:
+        return 1
+    return fib(n-2) + fib(n-1)
+print(fib(7))
+```
 
 Im folgenden Programm wird ein einfacher binärer Baum gezeichnet:
 
@@ -162,4 +192,6 @@ from turtle import *
 :::
 
 Weitere Inspirationen für Fraktale
-👉 https://natureofcode.com/book/chapter-8-fractals/
+👉 [https://natureofcode.com/book/chapter-8-fractals/](https://natureofcode.com/book/chapter-8-fractals/)
+
+[^1]: Quelle [Wikipedia](https://de.wikipedia.org/wiki/Fibonacci-Folge)
