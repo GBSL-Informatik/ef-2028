@@ -218,13 +218,18 @@ Um eine Einsicht in die Funktionsaufrufe zu erhalten: `print`-en Sie noch vor de
 :::aufgabe
 <Answer type="state" id="ed83c1e8-9552-4c00-8119-2170df88cacd" />
 
-Eine Koch-Kurve ist wie folgt aufgebaut:
+Eine Koch-Kurve ist eine Linie der Länge __s__, wobei der mittlere Drittel entweder durchgezogen (rot gepunktete Linie) oder ersetzt durch zwei Linien (blau) dargestellt wird:
+
+![](./images/koch-default.webp)
+
+Der rekursive Ansatz kommt nun von der Tatsache, dass jeder dieser Drittelabschnitte wiederum durch eine Koch-Kurve ersetzt werden kann:
 
 ![](./images/koch.svg)
 
-wobei ein einzelnes Element wie folgt aussieht:
+Die Abbruchbedingung kann auf zwei Arten definiert werden:
+1. Die Länge __s__ der Linie ist kleiner als ein bestimmter Wert (z.B. 5)
+2. Die maximale Rekursionstiefe __n__ wird beim ersten Aufruf angegeben und bei jedem rekursiven Aufruf um 1 reduziert. Sobald __n__ 0 erreicht, wird die Linie gezeichnet.
 
-![](./images/koch-angles.jpg)
 
 ```py live_py title=koch.py id=2d48cb14-345b-4270-9de7-e6c4ab1c2768
 from turtle import *
@@ -234,6 +239,29 @@ from turtle import *
 
 ⭐️ Zusatz: Zeichnen Sie ein Sechseck bestehend aus 6 Koch-Kurven.
 
+<Solution id="012196ef-de66-4d70-ad92-40ffae846ccd">
+```py live_py slim
+from turtle import *
+
+def koch(size, n):
+    if n < 1:
+        forward(size)
+        return
+    for turn in [60, -120, 60, 0]:
+        koch(size / 3, n - 1)
+        left(turn)
+
+speed(0)
+penup()
+goto(-200, 100)
+right(90)
+pendown()
+for i in range(6):
+    koch(200, 3)
+    left(60)
+```
+</Solution>
+
 :::
 
 ### Pythagorasbaum
@@ -242,14 +270,65 @@ Versuchen Sie, einen rekursiven Pythagoras-Baum zu zeichnen.
 
 ![Ein Pythagorasbaum](./images/pythagoras-tree.png)
 
-:::aufgabe[Pythagorasbaum]
+::::aufgabe[Pythagorasbaum]
 <Answer type="state" id="cf0b2b26-f5d9-493c-81d1-0d00bfa7dcb7" />
 
-```py live_py title="pythagoras.py" id=90d2c2c3-004c-433d-9445-8c225b51b5ae
+```py live_py title=pythagoras.py id=90d2c2c3-004c-433d-9445-8c225b51b5ae
 from turtle import *
 
 ```
+
+:::details[Hinweis 1]
+Das Problem kann genau wie die Koch-Kurve gelöst werden, wobei nun die Dachseiten das rekursive Element darstellen:
+- entweder ist es ein normales Dach (bei der Abbruchbedingung)
+- oder das Dach besteht wiederum aus einem "Pythagorashaus" (bei der Rekursion)
 :::
+
+:::details[Hinweis 2]
+Ein Pythagorashaus sieht wie folgt aus, wobei die Start- und Endpositionen der Turtle markiert sind:
+![](./images/pythagoras-haus.webp)
+
+Anstelle der gestrichelten Linie kann dann die rekursive Pyhagoras-Funktion wieder aufgerufen werden.
+:::
+
+
+
+
+<Solution id="71ddf9d3-8bb2-4857-a243-d8f8eb578c25">
+```py live_py slim
+from turtle import *
+from math import sin, cos, radians
+
+winkel = 30
+winkel_rad = radians(winkel)
+
+def square(s):
+    for i in range(4):
+        forward(s)
+        left(90)
+    left(90)
+    forward(s)
+    right(90)
+
+def pythagoras(s, n):
+    square(s)
+    left(winkel)
+    if n < 1:
+        forward(s * cos(winkel_rad))
+        right(90)
+        forward(s * sin(winkel_rad))
+    else:
+        pythagoras(s * cos(winkel_rad), n - 1)
+        right(90)
+        pythagoras(s * sin(winkel_rad), n - 1)
+    right(winkel)
+    forward(s)
+    left(90)
+
+pythagoras(50, 7)
+```
+</Solution>
+::::
 
 Weitere Inspirationen für Fraktale
 👉 [https://natureofcode.com/book/chapter-8-fractals/](https://natureofcode.com/book/chapter-8-fractals/)
