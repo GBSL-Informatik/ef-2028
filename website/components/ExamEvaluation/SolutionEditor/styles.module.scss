@@ -1,0 +1,22 @@
+.solutionEditor {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hint {
+    color: var(--ifm-color-emphasis-700);
+}
+
+.task {
+    margin-bottom: 1.5rem;
+}
+
+.editableItem {
+    margin-bottom: 1rem;
+}
+
+@media print {
+    .hint {
+        display: none;
+    }
+}
