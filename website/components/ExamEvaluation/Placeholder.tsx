@@ -1,5 +1,5 @@
+import { ExamTask } from '@tdev-models/ExamEvaluation/Exam';
 import clsx from 'clsx';
-import { ExamTask } from './model';
 import styles from './styles.module.scss';
 
 const Placeholder = ({ task }: { task: ExamTask }) => (

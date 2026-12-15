@@ -1,4 +1,4 @@
-import { cms, Exam, ExamItem, ExamTask, py, pyo } from '@tdev-components/ExamEvaluation/model';
+import { cms, Exam, ExamItem, ExamTask, py, pyo } from '@tdev-models/ExamEvaluation/Exam';
 
 /** Struktur der Prüfung `docs/EF-Programmieren/100-Exams/03-jg28-exam2.mdx` */
 

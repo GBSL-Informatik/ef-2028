@@ -1,11 +1,11 @@
+import useFindExamDoc from '@tdev-hooks/useFindExamDoc';
+import { Exam } from '@tdev-models/ExamEvaluation/Exam';
+import { FOOTER_ATTR, SPACER_ATTR, STUDENT_ATTR, UNIT_PROPS } from '@tdev-models/ExamEvaluation/pagination';
+import PrintSettings from '@tdev-models/ExamEvaluation/PrintSettings';
 import type User from '@tdev-models/User';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
-import { Exam } from '../model';
-import { FOOTER_ATTR, SPACER_ATTR, STUDENT_ATTR, UNIT_PROPS } from '../pagination';
-import PrintSettings from '../PrintSettings';
 import styles from '../styles.module.scss';
-import useFindDoc from '../useFindDoc';
 import TaskEvaluation from './TaskEvaluation';
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 }
 
 const StudentEvaluation = observer(({ exam, student, groupName, teacherId, printSettings }: Props) => {
-    const findDoc = useFindDoc();
+    const findDoc = useFindExamDoc();
     const codeDocCount = exam.tasks
         .flatMap((t) => t.items)
         .filter((item) => item.kind === 'code' && findDoc(item, student.id)).length;

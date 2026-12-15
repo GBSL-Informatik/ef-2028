@@ -1,7 +1,7 @@
 import { allDocuments as apiAllDocuments } from '@tdev-api/document';
+import { documentRootIds, Exam, neededDocTypes } from '@tdev-models/ExamEvaluation/Exam';
 import type DocumentStore from '@tdev-stores/DocumentStore';
 import { runInAction } from 'mobx';
-import { documentRootIds, Exam, neededDocTypes } from './model';
 
 /**
  * Lädt die Abgaben der angegebenen Autor:innen in den Store.

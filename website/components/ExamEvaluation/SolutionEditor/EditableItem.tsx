@@ -1,7 +1,7 @@
 import Answer from '@tdev-components/Answer';
 import CmsCode from '@tdev-components/documents/CmsText/Code';
+import { ExamItem } from '@tdev-models/ExamEvaluation/Exam';
 import CodeBlock from '@theme/CodeBlock';
-import { ExamItem } from '../model';
 
 const EditableItem = ({ item }: { item: ExamItem }) => {
     switch (item.kind) {

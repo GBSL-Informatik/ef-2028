@@ -74,7 +74,7 @@
 
 /**
  * Die Auswertung wird am Bildschirm in derselben Breite (A4 hochformat abzüglich Seitenränder)
- * und Schriftgrösse wie im Druck dargestellt. Nur so kann `pagination.ts` die Seitenzahl pro
+ * und Schriftgrösse wie im Druck dargestellt. Nur so kann `@tdev-models/ExamEvaluation/pagination.ts` die Seitenzahl pro
  * Schüler:in berechnen. Werte müssen mit `@page` unten übereinstimmen.
  */
 $page-content-width: 210mm - 2 * 12mm;
@@ -235,7 +235,7 @@ $page-content-width: 210mm - 2 * 12mm;
     }
 }
 
-/** Höhe wird vor dem Drucken berechnet (`pagination.ts`), am Bildschirm ohne Höhe */
+/** Höhe wird vor dem Drucken berechnet (`@tdev-models/ExamEvaluation/pagination.ts`), am Bildschirm ohne Höhe */
 .spacer {
     height: 0;
 }

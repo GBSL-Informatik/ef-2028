@@ -1,11 +1,11 @@
 import { mdiPrinter, mdiPrinterOff } from '@mdi/js';
 import Button from '@tdev-components/shared/Button';
+import { evaluatedItems, ExamTask } from '@tdev-models/ExamEvaluation/Exam';
+import { UNIT_PROPS } from '@tdev-models/ExamEvaluation/pagination';
+import PrintSettings from '@tdev-models/ExamEvaluation/PrintSettings';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
-import { evaluatedItems, ExamTask } from '../model';
-import { UNIT_PROPS } from '../pagination';
 import Placeholder from '../Placeholder';
-import PrintSettings from '../PrintSettings';
 import styles from '../styles.module.scss';
 import Row from './Row';
 

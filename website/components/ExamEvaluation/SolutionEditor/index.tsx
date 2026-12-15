@@ -1,5 +1,5 @@
+import { Exam } from '@tdev-models/ExamEvaluation/Exam';
 import clsx from 'clsx';
-import { Exam } from '../model';
 import Placeholder from '../Placeholder';
 import styles from '../styles.module.scss';
 import EditableItem from './EditableItem';

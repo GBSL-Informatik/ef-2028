@@ -3,10 +3,10 @@
  * eine Leerseite ein, damit beim doppelseitigen Druck jede Prüfung auf einem neuen Blatt beginnt.
  *
  * Voraussetzung: Die Auswertung wird am Bildschirm in derselben Breite und Schriftgrösse
- * gerendert wie im Druck (siehe `.evaluation` in `styles.module.scss`).
+ * gerendert wie im Druck (siehe `.evaluation` in `website/components/ExamEvaluation/styles.module.scss`).
  */
 
-/** muss mit `@page { size: A4 portrait; margin: ... }` in styles.module.scss übereinstimmen */
+/** muss mit `@page { size: A4 portrait; margin: ... }` in `website/components/ExamEvaluation/styles.module.scss` übereinstimmen */
 const PAGE_HEIGHT_MM = 297;
 const PAGE_MARGIN_MM = 12;
 const PX_PER_MM = 96 / 25.4;
