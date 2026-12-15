@@ -70,12 +70,11 @@
     }
 }
 
-/* ------------------------------------- Auswertung ------------------------------------------- */
+/* ------------------------------------- Evaluation ------------------------------------------- */
 
 /**
- * Die Auswertung wird am Bildschirm in derselben Breite (A4 hochformat abzüglich Seitenränder)
- * und Schriftgrösse wie im Druck dargestellt. Nur so kann `@tdev-models/ExamEvaluation/pagination.ts` die Seitenzahl pro
- * Schüler:in berechnen. Werte müssen mit `@page` unten übereinstimmen.
+ * Rendered on screen with the printed width and font size, so that
+ * `@tdev-models/ExamEvaluation/pagination.ts` can compute the page count. Must match `@page` below.
  */
 $page-content-width: 210mm - 2 * 12mm;
 
@@ -215,7 +214,6 @@ $page-content-width: 210mm - 2 * 12mm;
     }
 }
 
-/** Aufgabe ohne Abgaben: nur Punkte und Kommentar */
 .gradingBox {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -235,12 +233,12 @@ $page-content-width: 210mm - 2 * 12mm;
     }
 }
 
-/** Höhe wird vor dem Drucken berechnet (`@tdev-models/ExamEvaluation/pagination.ts`), am Bildschirm ohne Höhe */
+/** height is set before printing, see `@tdev-models/ExamEvaluation/pagination.ts` */
 .spacer {
     height: 0;
 }
 
-/** wird nur gedruckt, wenn die vorangehende Prüfung eine ungerade Seitenzahl hat */
+/** only printed after an exam with an odd page count */
 .blankPage {
     display: none;
 }

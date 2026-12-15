@@ -4,11 +4,8 @@ import type DocumentStore from '@tdev-stores/DocumentStore';
 import { runInAction } from 'mobx';
 
 /**
- * Lädt die Abgaben der angegebenen Autor:innen in den Store.
- *
- * Nicht `documentStore.apiLoadDocumentsFrom` verwenden: Das lädt alle Dokumente aller
- * Autor:innen inkl. sämtlicher `script_version`s und fügt sie einzeln in den Store ein,
- * was bei versionierten Code-Blöcken sehr langsam ist.
+ * Not `documentStore.apiLoadDocumentsFrom`: it adds the documents of all authors including every
+ * `script_version`, which is very slow for versioned code blocks.
  */
 const loadSubmissions = async (exam: Exam, authorIds: Set<string>, documentStore: DocumentStore) => {
     const docTypes = neededDocTypes(exam);

@@ -1,36 +1,29 @@
-/**
- * Struktur einer Prüfung für die Auswertung.
- * Die IDs müssen mit den IDs in der MDX-Datei der Prüfung übereinstimmen.
- * TaskStates werden für die Auswertung ignoriert.
- */
+// The ids must match the ids in the exam's MDX file. TaskStates are not evaluated.
 
 export type ExamItem =
     | {
           kind: 'code';
           id: string;
-          /** sprache für das syntax highlighting, z.B. `py`, `md` */
+          /** syntax highlighting, e.g. `py`, `md` */
           lang: string;
-          /** live-code typ aus dem metastring, z.B. `live_py`, `live_md` */
+          /** from the metastring, e.g. `live_py`, `live_md` */
           liveCode: string;
-          /** document typ in der DB, siehe `persistedCodeType` in `markdownPluginConfigs.ts` */
+          /** see `persistedCodeType` in `markdownPluginConfigs.ts` */
           docType: 'script' | 'code' | 'pyodide_code';
           title?: string;
           versioned?: boolean;
       }
-    /** Text-Antwort (`<Answer type="text" />` -> QuillV2) */
+    /** `<Answer type="text" />`, stored as `quill_v2` */
     | { kind: 'text'; id: string; label: string }
-    /** einzeilige Antwort (`<Answer type="string" />`) */
+    /** `<Answer type="string" />` */
     | { kind: 'string'; id: string; label: string }
-    /**
-     * individueller CMS-Text (`<CmsCode />`), z.B. Aufgabendaten pro Schüler:in.
-     * Wird nur beim Bearbeiten der Musterlösung angezeigt, nicht in der Auswertung.
-     */
+    /** `<CmsCode />`, only shown when editing the model solution, not in the evaluation */
     | { kind: 'cms'; id: string; label: string; lang: string };
 
 export interface ExamTask {
     title: string;
     items: ExamItem[];
-    /** Platzhalter-Text für Aufgaben ohne digitale Abgabe */
+    /** for tasks without a digital submission */
     placeholder?: string;
 }
 
@@ -80,7 +73,7 @@ export const documentRootIds = (exam: Exam) => [
     ...new Set(exam.tasks.flatMap((task) => task.items.map((item) => item.id)))
 ];
 
-/** document typen, die für die Auswertung benötigt werden (u.a. ohne `script_version`) */
+/** e.g. without `script_version` */
 export const neededDocTypes = (exam: Exam) =>
     new Set<string>(exam.tasks.flatMap((task) => evaluatedItems(task).map(docType)));
 

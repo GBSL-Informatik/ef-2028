@@ -4,7 +4,6 @@ import Placeholder from '../Placeholder';
 import styles from '../styles.module.scss';
 import EditableItem from './EditableItem';
 
-/** eigene Antworten der Lehrperson (= Musterlösung), editierbar */
 const SolutionEditor = ({ exam }: { exam: Exam }) => {
     return (
         <div className={clsx(styles.solutionEditor)}>

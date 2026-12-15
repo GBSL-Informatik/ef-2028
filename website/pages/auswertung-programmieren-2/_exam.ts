@@ -1,10 +1,10 @@
 import { cms, Exam, ExamItem, ExamTask, py, pyo } from '@tdev-models/ExamEvaluation/Exam';
 
-/** Struktur der Prüfung `docs/EF-Programmieren/100-Exams/03-jg28-exam2.mdx` */
+// Structure of `docs/EF-Programmieren/100-Exams/03-jg28-exam2.mdx`
 
 const subtask = (id: string): ExamItem => ({ kind: 'string', id, label: 'Teilaufgabe' });
 
-/** Aufgabe 2, Arbeitsschritte 2-7: die Schüler:in gibt an, welche Teilaufgabe sie bearbeitet hat */
+/** in work steps 2-7 the students state which subtask they solved */
 const workStep = (step: number, subtaskId: string, codeId: string): ExamTask => ({
     title: `Aufgabe 2: Arbeitsschritt ${step}`,
     items: [subtask(subtaskId), pyo(codeId)]

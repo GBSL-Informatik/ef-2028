@@ -50,12 +50,8 @@ const GradingBox = () => (
     </div>
 );
 
-/**
- * Eine Aufgabe: Titel und erste Zeile bilden eine Einheit (kein Seitenumbruch direkt nach dem Titel),
- * die weiteren Zeilen sind je eine eigene, nicht umbrechbare Einheit.
- */
+// The title and the first row form one print unit, so no page break follows the title directly.
 const TaskEvaluation = observer(({ task, studentId, teacherId, taskIdx, printSettings }: Props) => {
-    // ausgeblendet: nur Titel, Punkte und Kommentar drucken
     const isCollapsed = printSettings.isCollapsed(taskIdx);
     const header = (
         <TaskHeader task={task} isCollapsed={isCollapsed} onToggle={() => printSettings.toggle(taskIdx)} />

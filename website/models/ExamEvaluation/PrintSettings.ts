@@ -1,9 +1,6 @@
 import { action, observable } from 'mobx';
 
-/**
- * Aufgaben, deren Abgaben nicht gedruckt werden (nur Titel, Punkte und Kommentar).
- * Gilt für alle Schüler:innen und wird bewusst nicht persistiert.
- */
+/** Tasks printed without submissions, for all students. Deliberately not persisted. */
 class PrintSettings {
     // A map instead of a set: ObservableSet.has() tracks the whole set.
     readonly collapsedTasks = observable.map<number, true>();

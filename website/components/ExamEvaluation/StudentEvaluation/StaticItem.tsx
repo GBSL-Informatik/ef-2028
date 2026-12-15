@@ -19,7 +19,6 @@ const Labeled = ({ label, children }: { label: string; children: React.ReactNode
 const isEmptyQuill = (quillDoc: QuillV2Model) =>
     (quillDoc.delta?.ops ?? []).every((op) => typeof op.insert === 'string' && op.insert.trim().length === 0);
 
-/** read-only Darstellung einer Abgabe */
 const StaticItem = observer(({ item, doc }: { item: ExamItem; doc?: DocumentModelType }) => {
     if (!doc) {
         return <Empty />;

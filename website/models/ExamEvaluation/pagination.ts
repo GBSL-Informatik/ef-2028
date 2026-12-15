@@ -1,45 +1,37 @@
 /**
- * Schätzt die Anzahl gedruckter Seiten pro Schüler:in und fügt bei ungerader Seitenzahl
- * eine Leerseite ein, damit beim doppelseitigen Druck jede Prüfung auf einem neuen Blatt beginnt.
- *
- * Voraussetzung: Die Auswertung wird am Bildschirm in derselben Breite und Schriftgrösse
- * gerendert wie im Druck (siehe `.evaluation` in `website/components/ExamEvaluation/styles.module.scss`).
+ * Estimates the printed page count per student and adds a blank page after an odd count,
+ * so that every exam starts on a new sheet in duplex printing.
+ * Requires the screen to render with the printed width and font size
+ * (see `.evaluation` in `website/components/ExamEvaluation/styles.module.scss`).
  */
 
-/** muss mit `@page { size: A4 portrait; margin: ... }` in `website/components/ExamEvaluation/styles.module.scss` übereinstimmen */
+/** must match `@page` in `website/components/ExamEvaluation/styles.module.scss` */
 const PAGE_HEIGHT_MM = 297;
 const PAGE_MARGIN_MM = 12;
 const PX_PER_MM = 96 / 25.4;
 const PAGE_CONTENT_HEIGHT = (PAGE_HEIGHT_MM - 2 * PAGE_MARGIN_MM) * PX_PER_MM;
 
 export const UNIT_ATTR = 'data-print-unit';
-/** Props für ein Element, das im Druck nicht umgebrochen wird */
 export const UNIT_PROPS = { [UNIT_ATTR]: true };
-/** Bewertung (Punkte/Note): wird ans Ende der letzten Seite geschoben */
+/** the grading, pushed to the bottom of the last page */
 export const FOOTER_ATTR = 'data-print-footer';
-/** Abstandhalter vor der Bewertung */
 export const SPACER_ATTR = 'data-print-spacer';
 export const STUDENT_ATTR = 'data-student';
 export const PAD_ATTR = 'data-pad';
 export const PAGES_ATTR = 'data-pages';
 export const SPACER_VAR = '--print-spacer-height';
 
-/**
- * Sicherheitsabstand, damit die Bewertung wegen Rundungsfehlern
- * nicht auf eine zusätzliche Seite rutscht
- */
+/** keeps rounding errors from pushing the grading onto an extra page */
 const SAFETY_MARGIN = 8 * PX_PER_MM;
 
 interface Layout {
     pages: number;
-    /** Höhe des Abstandhalters vor der Bewertung (in px) */
+    /** in px */
     spacer: number;
 }
 
 /**
- * Simuliert den Seitenumbruch: Elemente mit `data-print-unit` werden nicht umgebrochen
- * (`break-inside: avoid`) und rutschen bei Platzmangel auf die nächste Seite.
- * Anschliessend wird die Bewertung (`data-print-footer`) ans Ende der letzten Seite gesetzt.
+ * Simulates page breaks: print units (`break-inside: avoid`) move to the next page when they do not fit.
  */
 export const computeLayout = (article: HTMLElement): Layout => {
     const units = Array.from(article.querySelectorAll<HTMLElement>(`[${UNIT_ATTR}]`));
@@ -56,7 +48,7 @@ export const computeLayout = (article: HTMLElement): Layout => {
         } else {
             used += (used > 0 ? gap : 0) + rect.height;
         }
-        /** zu grosse Elemente werden trotzdem umgebrochen */
+        // units taller than a page are broken anyway
         while (used > PAGE_CONTENT_HEIGHT) {
             pages += 1;
             used -= PAGE_CONTENT_HEIGHT;
@@ -72,7 +64,7 @@ export const computeLayout = (article: HTMLElement): Layout => {
     if (free >= 0) {
         return { pages, spacer: free };
     }
-    /** passt nicht mehr: Bewertung ans Ende der nächsten Seite */
+    // does not fit anymore: grading goes to the bottom of the next page
     const restOfPage = Math.max(0, PAGE_CONTENT_HEIGHT - used);
     return {
         pages: pages + 1,
@@ -80,10 +72,6 @@ export const computeLayout = (article: HTMLElement): Layout => {
     };
 };
 
-/**
- * - setzt die Bewertung ans Ende der letzten Seite
- * - markiert alle Prüfungen mit ungerader Seitenzahl, damit die nachfolgende Leerseite gedruckt wird
- */
 export const preparePrint = (root: ParentNode = document) => {
     root.querySelectorAll<HTMLElement>(`[${STUDENT_ATTR}]`).forEach((article) => {
         const { pages, spacer } = computeLayout(article);

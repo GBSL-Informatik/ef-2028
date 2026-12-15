@@ -23,17 +23,13 @@ import StudentEvaluation from './StudentEvaluation';
 import styles from './styles.module.scss';
 
 type LoadState = 'idle' | 'loading' | 'done' | 'error';
-/**
- * wofür die Abgaben geladen werden:
- * group: Abgaben einer Lerngruppe
- * test: Testdruck (2 Exemplare, um auch die Leerseiten zwischen zwei Prüfungen zu testen)
- */
+/** `test` shows the teacher's own answers as two copies, to check the blank page between two exams */
 type Evaluated = { mode: 'test' } | { mode: 'group'; groupId: string };
 const TEST_COPIES = 2;
 
 const usePrintPreparation = () => {
     React.useEffect(() => {
-        // auch beim Drucken via Ctrl+P die Leerseiten berechnen
+        // printing via Ctrl+P bypasses the print button
         const onBeforePrint = () => preparePrint();
         window.addEventListener('beforeprint', onBeforePrint);
         return () => window.removeEventListener('beforeprint', onBeforePrint);
@@ -49,7 +45,6 @@ interface Props {
     exam: Exam;
 }
 
-/** Auswertung einer Prüfung: Abgaben einer Lerngruppe neben der Musterlösung, druckoptimiert */
 const ExamEvaluation = observer(({ exam }: Props) => {
     const userStore = useStore('userStore');
     const groupStore = useStore('studentGroupStore');
@@ -68,7 +63,7 @@ const ExamEvaluation = observer(({ exam }: Props) => {
     );
     const group = groups.find((g) => g.id === groupId);
     const isTest = evaluated?.mode === 'test';
-    // nach einem Gruppenwechsel sind die Abgaben der neuen Gruppe noch nicht geladen
+    // after switching the group, its submissions are not loaded yet
     const evaluatedGroup = evaluated?.mode === 'group' && evaluated.groupId === groupId ? group : undefined;
     const students =
         isTest && current
@@ -83,7 +78,6 @@ const ExamEvaluation = observer(({ exam }: Props) => {
         if (!current) {
             return;
         }
-        // nur Dokumente der gewählten Gruppe (bzw. eigene beim Testdruck) und der Lehrperson
         const authorIds = new Set<string>([current.id, ...studentIds]);
         setLoadState('loading');
         loadSubmissions(exam, authorIds, documentStore)

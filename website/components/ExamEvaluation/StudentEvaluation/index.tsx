@@ -51,7 +51,7 @@ const StudentEvaluation = observer(({ exam, student, groupName, teacherId, print
                     printSettings={printSettings}
                 />
             ))}
-            {/* schiebt die Bewertung im Druck an das Ende der letzten Seite */}
+            {/* pushes the grading to the bottom of the last printed page */}
             <div className={clsx(styles.spacer)} {...{ [SPACER_ATTR]: true }} />
             <div className={clsx(styles.grading, styles.unit)} {...{ [FOOTER_ATTR]: true }}>
                 <span>Punkte:</span>

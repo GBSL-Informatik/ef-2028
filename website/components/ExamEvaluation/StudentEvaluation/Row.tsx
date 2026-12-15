@@ -11,7 +11,6 @@ interface Props {
     teacherId: string;
 }
 
-/** Abgabe der Schüler:in neben der Musterlösung */
 const Row = observer(({ item, studentId, teacherId }: Props) => {
     const findDoc = useFindExamDoc();
     return (
