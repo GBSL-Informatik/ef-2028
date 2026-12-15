@@ -74,7 +74,7 @@
 
 /**
  * Die Auswertung wird am Bildschirm in derselben Breite (A4 hochformat abzüglich Seitenränder)
- * und Schriftgrösse wie im Druck dargestellt. Nur so kann `_pagination.ts` die Seitenzahl pro
+ * und Schriftgrösse wie im Druck dargestellt. Nur so kann `pagination.ts` die Seitenzahl pro
  * Schüler:in berechnen. Werte müssen mit `@page` unten übereinstimmen.
  */
 $page-content-width: 210mm - 2 * 12mm;
@@ -206,7 +206,36 @@ $page-content-width: 210mm - 2 * 12mm;
     }
 }
 
-/** Höhe wird vor dem Drucken berechnet (`_pagination.ts`), am Bildschirm ohne Höhe */
+.taskHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    h3 {
+        flex-grow: 1;
+    }
+}
+
+/** Aufgabe ohne Abgaben: nur Punkte und Kommentar */
+.gradingBox {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+    .gradingLine {
+        width: 6rem;
+        height: 1.5rem;
+        border-bottom: 1px solid var(--ifm-color-emphasis-500);
+    }
+    .commentArea {
+        height: 4.5rem;
+        border: 1px solid var(--ifm-color-emphasis-500);
+        border-radius: var(--ifm-global-radius);
+    }
+}
+
+/** Höhe wird vor dem Drucken berechnet (`pagination.ts`), am Bildschirm ohne Höhe */
 .spacer {
     height: 0;
 }
@@ -231,7 +260,8 @@ $page-content-width: 210mm - 2 * 12mm;
     :global([class*='buttonGroup']),
     .controls,
     .title,
-    .hint {
+    .hint,
+    .printToggle {
         display: none !important;
     }
 

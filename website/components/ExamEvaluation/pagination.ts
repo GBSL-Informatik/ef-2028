@@ -13,6 +13,8 @@ const PX_PER_MM = 96 / 25.4;
 const PAGE_CONTENT_HEIGHT = (PAGE_HEIGHT_MM - 2 * PAGE_MARGIN_MM) * PX_PER_MM;
 
 export const UNIT_ATTR = 'data-print-unit';
+/** Props für ein Element, das im Druck nicht umgebrochen wird */
+export const UNIT_PROPS = { [UNIT_ATTR]: true };
 /** Bewertung (Punkte/Note): wird ans Ende der letzten Seite geschoben */
 export const FOOTER_ATTR = 'data-print-footer';
 /** Abstandhalter vor der Bewertung */

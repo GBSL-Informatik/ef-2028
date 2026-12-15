@@ -1,50 +1,6 @@
-/**
- * Struktur der Prüfung `docs/EF-Programmieren/100-Exams/01-jg28-exam.mdx`.
- * Die IDs müssen mit den IDs in der MDX-Datei übereinstimmen.
- * TaskStates werden für die Auswertung ignoriert.
- */
+import { Exam, ExamItem, py } from '@tdev-components/ExamEvaluation/model';
 
-export type ExamItem =
-    | {
-          kind: 'code';
-          id: string;
-          /** sprache für das syntax highlighting, z.B. `py`, `md` */
-          lang: string;
-          /** live-code typ aus dem metastring, z.B. `live_py`, `live_md` */
-          liveCode: string;
-          /** document typ in der DB: `live_py` -> `script`, sonst `code` */
-          docType: 'script' | 'code' | 'pyodide_code';
-          title?: string;
-          versioned?: boolean;
-      }
-    /** Text-Antwort (`<Answer type="text" />` -> QuillV2) */
-    | { kind: 'text'; id: string; label: string }
-    /**
-     * individueller CMS-Text (`<CmsCode />`), z.B. Aufgabendaten pro Schüler:in.
-     * Wird in der Auswertung über beide Spalten angezeigt.
-     */
-    | { kind: 'cms'; id: string; label: string; lang: string };
-
-export interface ExamTask {
-    title: string;
-    items: ExamItem[];
-    /** Platzhalter-Text für Aufgaben ohne digitale Abgabe */
-    placeholder?: string;
-}
-
-export interface Exam {
-    title: string;
-    tasks: ExamTask[];
-}
-
-const py = (id: string): ExamItem => ({
-    kind: 'code',
-    id,
-    lang: 'py',
-    liveCode: 'live_py',
-    docType: 'script',
-    versioned: true
-});
+/** Struktur der Prüfung `docs/EF-Programmieren/100-Exams/01-jg28-exam.mdx` */
 
 const commit = (id: string): ExamItem => ({ kind: 'text', id, label: 'Commit Nachricht' });
 
@@ -120,7 +76,3 @@ export const EXAM: Exam = {
         }
     ]
 };
-
-export const documentRootIds = (exam: Exam) => [
-    ...new Set(exam.tasks.flatMap((task) => task.items.map((item) => item.id)))
-];
