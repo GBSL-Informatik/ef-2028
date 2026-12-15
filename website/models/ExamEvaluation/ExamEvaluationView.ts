@@ -1,5 +1,7 @@
 import type User from '@tdev-models/User';
-import type { RootStore } from '@tdev-stores/rootStore';
+import type DocumentStore from '@tdev-stores/DocumentStore';
+import type { StudentGroupStore } from '@tdev-stores/StudentGroupStore';
+import type { UserStore } from '@tdev-stores/UserStore';
 import { orderBy } from 'es-toolkit/array';
 import { action, computed, observable } from 'mobx';
 import { Exam } from './Exam';
@@ -14,21 +16,30 @@ const TEST_COPIES = 2;
 /** State of one evaluation page, lives as long as the page. */
 class ExamEvaluationView {
     readonly exam: Exam;
-    readonly root: RootStore;
+    readonly userStore: UserStore;
+    readonly groupStore: StudentGroupStore;
+    readonly documentStore: DocumentStore;
     readonly printSettings = new PrintSettings();
     @observable accessor groupId = '';
     @observable accessor loadState: LoadState = 'idle';
     @observable accessor evaluated: Evaluated | null = null;
 
-    constructor(exam: Exam, root: RootStore) {
+    constructor(
+        exam: Exam,
+        userStore: UserStore,
+        groupStore: StudentGroupStore,
+        documentStore: DocumentStore
+    ) {
         this.exam = exam;
-        this.root = root;
+        this.userStore = userStore;
+        this.groupStore = groupStore;
+        this.documentStore = documentStore;
     }
 
     @computed
     get groups() {
         return orderBy(
-            this.root.studentGroupStore.studentGroups.filter((g) => g.isActive),
+            this.groupStore.studentGroups.filter((g) => g.isActive),
             [(g) => g.parentIds.length, 'name'],
             ['asc', 'asc']
         );
@@ -39,10 +50,12 @@ class ExamEvaluationView {
         return this.groups.find((g) => g.id === this.groupId);
     }
 
+    @computed
     get isLoading() {
         return this.loadState === 'loading';
     }
 
+    @computed
     get isTest() {
         return this.evaluated?.mode === 'test';
     }
@@ -54,13 +67,14 @@ class ExamEvaluationView {
         return isLoadedGroup ? this.group : undefined;
     }
 
+    @computed
     get showEvaluation() {
         return this.isTest || !!this.evaluatedGroup;
     }
 
     @computed
     get students(): User[] {
-        const current = this.root.userStore.current;
+        const current = this.userStore.current;
         if (this.isTest && current) {
             return Array.from({ length: TEST_COPIES }, () => current);
         }
@@ -70,6 +84,7 @@ class ExamEvaluationView {
         return orderBy(this.evaluatedGroup.students, ['lastName', 'firstName'], ['asc', 'asc']);
     }
 
+    @computed
     get groupName() {
         return this.isTest ? 'Testdruck' : (this.evaluatedGroup?.name ?? '');
     }
@@ -99,12 +114,12 @@ class ExamEvaluationView {
 
     @action
     private evaluate(target: Evaluated, studentIds: string[] = []) {
-        const current = this.root.userStore.current;
+        const current = this.userStore.current;
         if (!current) {
             return;
         }
         this.loadState = 'loading';
-        loadSubmissions(this.exam, new Set([current.id, ...studentIds]), this.root.documentStore)
+        loadSubmissions(this.exam, new Set([current.id, ...studentIds]), this.documentStore)
             .then(
                 action(() => {
                     this.loadState = 'done';

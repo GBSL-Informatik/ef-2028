@@ -2,7 +2,6 @@ import { useStore } from '@tdev-hooks/useStore';
 import { Exam } from '@tdev-models/ExamEvaluation/Exam';
 import ExamEvaluationView from '@tdev-models/ExamEvaluation/ExamEvaluationView';
 import { preparePrint } from '@tdev-models/ExamEvaluation/pagination';
-import { storesContext } from '@tdev-stores/rootStore';
 import Layout from '@theme/Layout';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
@@ -26,9 +25,11 @@ interface Props {
 }
 
 const ExamEvaluation = observer(({ exam }: Props) => {
-    const root = React.useContext(storesContext);
-    const [view] = React.useState(() => new ExamEvaluationView(exam, root));
-    const current = useStore('userStore').current;
+    const userStore = useStore('userStore');
+    const groupStore = useStore('studentGroupStore');
+    const documentStore = useStore('documentStore');
+    const [view] = React.useState(() => new ExamEvaluationView(exam, userStore, groupStore, documentStore));
+    const current = userStore.current;
     usePrintPreparation();
 
     return (
