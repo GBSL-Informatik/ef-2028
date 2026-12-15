@@ -1,9 +1,11 @@
 import { mdiPrinter, mdiPrinterOff } from '@mdi/js';
 import Button from '@tdev-components/shared/Button';
 import clsx from 'clsx';
+import { observer } from 'mobx-react-lite';
 import { evaluatedItems, ExamTask } from '../model';
 import { UNIT_PROPS } from '../pagination';
 import Placeholder from '../Placeholder';
+import PrintSettings from '../PrintSettings';
 import styles from '../styles.module.scss';
 import Row from './Row';
 
@@ -11,12 +13,17 @@ interface Props {
     task: ExamTask;
     studentId: string;
     teacherId: string;
-    /** ohne Abgaben drucken: nur Titel, Punkte und Kommentar */
+    taskIdx: number;
+    printSettings: PrintSettings;
+}
+
+interface HeaderProps {
+    task: ExamTask;
     isCollapsed: boolean;
     onToggle: () => void;
 }
 
-const TaskHeader = ({ task, isCollapsed, onToggle }: Pick<Props, 'task' | 'isCollapsed' | 'onToggle'>) => (
+const TaskHeader = ({ task, isCollapsed, onToggle }: HeaderProps) => (
     <div className={clsx(styles.taskHeader)}>
         <h3>{task.title}</h3>
         <Button
@@ -47,8 +54,12 @@ const GradingBox = () => (
  * Eine Aufgabe: Titel und erste Zeile bilden eine Einheit (kein Seitenumbruch direkt nach dem Titel),
  * die weiteren Zeilen sind je eine eigene, nicht umbrechbare Einheit.
  */
-const TaskEvaluation = ({ task, studentId, teacherId, isCollapsed, onToggle }: Props) => {
-    const header = <TaskHeader task={task} isCollapsed={isCollapsed} onToggle={onToggle} />;
+const TaskEvaluation = observer(({ task, studentId, teacherId, taskIdx, printSettings }: Props) => {
+    // ausgeblendet: nur Titel, Punkte und Kommentar drucken
+    const isCollapsed = printSettings.isCollapsed(taskIdx);
+    const header = (
+        <TaskHeader task={task} isCollapsed={isCollapsed} onToggle={() => printSettings.toggle(taskIdx)} />
+    );
     if (isCollapsed) {
         return (
             <section className={clsx(styles.task)}>
@@ -74,6 +85,6 @@ const TaskEvaluation = ({ task, studentId, teacherId, isCollapsed, onToggle }: P
             ))}
         </section>
     );
-};
+});
 
 export default TaskEvaluation;

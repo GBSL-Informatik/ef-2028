@@ -24,10 +24,11 @@ import styles from './styles.module.scss';
 
 type LoadState = 'idle' | 'loading' | 'done' | 'error';
 /**
- * group: Abgaben der gewählten Lerngruppe
+ * wofür die Abgaben geladen werden:
+ * group: Abgaben einer Lerngruppe
  * test: Testdruck (2 Exemplare, um auch die Leerseiten zwischen zwei Prüfungen zu testen)
  */
-type EvaluationMode = 'group' | 'test';
+type Evaluated = { mode: 'test' } | { mode: 'group'; groupId: string };
 const TEST_COPIES = 2;
 
 const usePrintPreparation = () => {
@@ -55,7 +56,7 @@ const ExamEvaluation = observer(({ exam }: Props) => {
     const documentStore = useStore('documentStore');
     const [groupId, setGroupId] = React.useState<string>('');
     const [loadState, setLoadState] = React.useState<LoadState>('idle');
-    const [mode, setMode] = React.useState<EvaluationMode | null>(null);
+    const [evaluated, setEvaluated] = React.useState<Evaluated | null>(null);
     const [printSettings] = React.useState(() => new PrintSettings());
     usePrintPreparation();
 
@@ -66,42 +67,44 @@ const ExamEvaluation = observer(({ exam }: Props) => {
         ['asc', 'asc']
     );
     const group = groups.find((g) => g.id === groupId);
+    const isTest = evaluated?.mode === 'test';
+    // nach einem Gruppenwechsel sind die Abgaben der neuen Gruppe noch nicht geladen
+    const evaluatedGroup = evaluated?.mode === 'group' && evaluated.groupId === groupId ? group : undefined;
     const students =
-        mode === 'test' && current
+        isTest && current
             ? Array.from({ length: TEST_COPIES }, () => current)
-            : group
-              ? orderBy(group.students, ['lastName', 'firstName'], ['asc', 'asc'])
+            : evaluatedGroup
+              ? orderBy(evaluatedGroup.students, ['lastName', 'firstName'], ['asc', 'asc'])
               : [];
-    const groupName = mode === 'test' ? 'Testdruck' : (group?.name ?? '');
-    const showEvaluation = mode === 'test' || (mode === 'group' && !!group);
+    const groupName = isTest ? 'Testdruck' : (evaluatedGroup?.name ?? '');
+    const showEvaluation = isTest || !!evaluatedGroup;
 
-    const selectGroup = (id: string) => {
-        setGroupId(id);
-        // Abgaben der neuen Gruppe sind noch nicht geladen
-        if (mode === 'group') {
-            setMode(null);
-        }
-    };
-
-    const evaluate = (evaluationMode: EvaluationMode) => {
+    const evaluate = (target: Evaluated, studentIds: string[] = []) => {
         if (!current) {
             return;
         }
         // nur Dokumente der gewählten Gruppe (bzw. eigene beim Testdruck) und der Lehrperson
-        const authorIds = new Set<string>([current.id]);
-        if (evaluationMode === 'group' && group) {
-            group.students.forEach((student) => authorIds.add(student.id));
-        }
+        const authorIds = new Set<string>([current.id, ...studentIds]);
         setLoadState('loading');
         loadSubmissions(exam, authorIds, documentStore)
             .then(() => {
                 setLoadState('done');
-                setMode(evaluationMode);
+                setEvaluated(target);
             })
             .catch((err) => {
                 console.warn('Error loading documents', err);
                 setLoadState('error');
             });
+    };
+
+    const evaluateGroup = () => {
+        if (!group) {
+            return;
+        }
+        evaluate(
+            { mode: 'group', groupId: group.id },
+            group.students.map((student) => student.id)
+        );
     };
 
     return (
@@ -115,12 +118,12 @@ const ExamEvaluation = observer(({ exam }: Props) => {
                 ) : (
                     <>
                         <div className={clsx(styles.controls)}>
-                            <GroupSelect groups={groups} value={groupId} onChange={selectGroup} />
+                            <GroupSelect groups={groups} value={groupId} onChange={setGroupId} />
                             <Button
                                 text="Auswerten"
                                 icon={mdiClipboardCheckOutline}
                                 color="primary"
-                                onClick={() => evaluate('group')}
+                                onClick={evaluateGroup}
                                 disabled={!group || loadState === 'loading'}
                                 spin={loadState === 'loading'}
                             />
@@ -128,7 +131,7 @@ const ExamEvaluation = observer(({ exam }: Props) => {
                                 text="Testdruck"
                                 icon={mdiAccountCheckOutline}
                                 title="Zeigt deine eigenen Antworten als Schüler:innen-Abgabe an (2 Exemplare), um Layout und doppelseitigen Druck zu testen"
-                                onClick={() => evaluate('test')}
+                                onClick={() => evaluate({ mode: 'test' })}
                                 disabled={loadState === 'loading'}
                             />
                             {showEvaluation && (
@@ -150,7 +153,7 @@ const ExamEvaluation = observer(({ exam }: Props) => {
                                     <Button
                                         text="Meine Antworten"
                                         icon={mdiArrowLeft}
-                                        onClick={() => setMode(null)}
+                                        onClick={() => setEvaluated(null)}
                                     />
                                 </>
                             )}

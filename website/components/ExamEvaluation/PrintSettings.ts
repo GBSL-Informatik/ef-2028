@@ -5,7 +5,8 @@ import { action, observable } from 'mobx';
  * Gilt für alle Schüler:innen und wird bewusst nicht persistiert.
  */
 class PrintSettings {
-    readonly collapsedTasks = observable.set<number>();
+    // A map instead of a set: ObservableSet.has() tracks the whole set.
+    readonly collapsedTasks = observable.map<number, true>();
 
     isCollapsed(taskIdx: number) {
         return this.collapsedTasks.has(taskIdx);
@@ -17,7 +18,7 @@ class PrintSettings {
             this.collapsedTasks.delete(taskIdx);
             return;
         }
-        this.collapsedTasks.add(taskIdx);
+        this.collapsedTasks.set(taskIdx, true);
     }
 
     @action

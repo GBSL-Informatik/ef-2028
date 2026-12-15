@@ -47,8 +47,8 @@ const StudentEvaluation = observer(({ exam, student, groupName, teacherId, print
                     task={task}
                     studentId={student.id}
                     teacherId={teacherId}
-                    isCollapsed={printSettings.isCollapsed(tIdx)}
-                    onToggle={() => printSettings.toggle(tIdx)}
+                    taskIdx={tIdx}
+                    printSettings={printSettings}
                 />
             ))}
             {/* schiebt die Bewertung im Druck an das Ende der letzten Seite */}

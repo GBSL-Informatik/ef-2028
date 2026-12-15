@@ -1,8 +1,6 @@
 import { DocumentModelType } from '@tdev-api/document';
 import { QuillV2Component } from '@tdev-components/documents/QuillV2';
-import type iCode from '@tdev-models/documents/iCode';
 import type QuillV2Model from '@tdev-models/documents/QuillV2';
-import type StringModel from '@tdev-models/documents/String';
 import CodeBlock from '@theme/CodeBlock';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
@@ -28,26 +26,24 @@ const StaticItem = observer(({ item, doc }: { item: ExamItem; doc?: DocumentMode
     }
     switch (item.kind) {
         case 'code': {
-            const code = (doc as unknown as iCode<any>).code ?? '';
-            if (code.trim().length === 0) {
+            const isCodeDoc = doc.type === 'script' || doc.type === 'code' || doc.type === 'pyodide_code';
+            if (!isCodeDoc || doc.code.trim().length === 0) {
                 return <Empty />;
             }
-            return <CodeBlock language={highlightLang(item.lang)}>{code}</CodeBlock>;
+            return <CodeBlock language={highlightLang(item.lang)}>{doc.code}</CodeBlock>;
         }
-        case 'text': {
-            const quillDoc = doc as unknown as QuillV2Model;
+        case 'text':
             return (
                 <Labeled label={item.label}>
-                    {isEmptyQuill(quillDoc) ? (
-                        <Empty />
+                    {doc.type === 'quill_v2' && !isEmptyQuill(doc) ? (
+                        <QuillV2Component quillDoc={doc} id={item.id} readonly hideToolbar />
                     ) : (
-                        <QuillV2Component quillDoc={quillDoc} id={item.id} readonly hideToolbar />
+                        <Empty />
                     )}
                 </Labeled>
             );
-        }
         case 'string': {
-            const text = (doc as unknown as StringModel).text.trim();
+            const text = doc.type === 'string' ? doc.text.trim() : '';
             return <Labeled label={item.label}>{text ? <span>{text}</span> : <Empty />}</Labeled>;
         }
         case 'cms':
