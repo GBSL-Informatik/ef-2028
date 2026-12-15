@@ -40,19 +40,6 @@
     }
 }
 
-.hint {
-    color: var(--ifm-color-emphasis-700);
-}
-
-.solutionEditor {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.editableItem {
-    margin-bottom: 1rem;
-}
-
 .placeholder {
     padding: 0.5rem;
     border: 1px dashed var(--ifm-color-emphasis-400);
@@ -61,245 +48,19 @@
     font-style: italic;
 }
 
-.task {
-    margin-bottom: 1.5rem;
-    h3 {
-        margin: 0.5rem 0;
-        padding-bottom: 0.2rem;
-        border-bottom: 1px solid var(--ifm-color-emphasis-300);
-    }
-}
-
-/* ------------------------------------- Evaluation ------------------------------------------- */
-
-/**
- * Rendered on screen with the printed width and font size, so that
- * `@tdev-models/ExamEvaluation/pagination.ts` can compute the page count. Must match `@page` below.
- */
-$page-content-width: 210mm - 2 * 12mm;
-
-.evaluation {
-    width: $page-content-width;
-    max-width: 100%;
-    margin: 0 auto;
-    font-size: 10pt;
-}
-
-.unit {
-    break-inside: avoid;
-    page-break-inside: avoid;
-}
-
-.student {
-    margin-bottom: 3rem;
-    padding-top: 1rem;
-    border-top: 4px solid var(--ifm-color-primary);
-}
-
-.studentHeader {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.2rem;
-    border-bottom: 2px solid var(--ifm-color-emphasis-800);
-    h2 {
-        margin: 0;
-    }
-    .meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        font-size: 0.85em;
-        color: var(--ifm-color-emphasis-700);
-    }
-    .warning {
-        color: var(--ifm-color-danger);
-        font-weight: bold;
-    }
-}
-
-.evaluation .task {
-    margin-bottom: 0.8rem;
-    h3 {
-        margin: 0.3rem 0;
-    }
-}
-
-.row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0.6rem;
-    margin-bottom: 0.4rem;
-    &.compact {
-        margin-bottom: 0.2rem;
-    }
-    &.fullWidth {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.columnHeader {
-    font-weight: bold;
-    font-size: 0.85em;
-    text-transform: uppercase;
-    color: var(--ifm-color-emphasis-700);
-}
-
-.cell {
-    min-width: 0;
-    :global(.theme-code-block) {
-        margin-bottom: 0;
-        box-shadow: none;
-        border: 1px solid var(--ifm-color-emphasis-300);
-    }
-    pre,
-    code {
-        white-space: pre-wrap !important;
-        word-break: break-word;
-        overflow: visible !important;
-        max-height: none !important;
-        font-size: 8pt;
-    }
-}
-
-.solution {
-    padding-left: 0.5rem;
-    border-left: 3px solid var(--ifm-color-success);
-}
-
-.empty {
-    padding: 0.3rem;
-    border: 1px dashed var(--ifm-color-emphasis-400);
-    border-radius: var(--ifm-global-radius);
-    color: var(--ifm-color-emphasis-600);
-    font-style: italic;
-    text-align: center;
-}
-
-.text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    min-width: 0;
-}
-
-.label {
-    font-weight: bold;
-    font-size: 0.85em;
-}
-
-.grading {
-    display: grid;
-    grid-template-columns: auto 6rem auto 6rem;
-    justify-content: end;
-    align-items: end;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    font-weight: bold;
-    .gradingLine {
-        border-bottom: 1px solid var(--ifm-color-emphasis-500);
-        height: 1.5rem;
-    }
-}
-
-.taskHeader {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    h3 {
-        flex-grow: 1;
-    }
-}
-
-.gradingBox {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: end;
-    gap: 0.5rem;
-    margin-bottom: 0.4rem;
-    font-weight: bold;
-    .gradingLine {
-        width: 6rem;
-        height: 1.5rem;
-        border-bottom: 1px solid var(--ifm-color-emphasis-500);
-    }
-    .commentArea {
-        height: 4.5rem;
-        border: 1px solid var(--ifm-color-emphasis-500);
-        border-radius: var(--ifm-global-radius);
-    }
-}
-
-/** height is set before printing, see `@tdev-models/ExamEvaluation/pagination.ts` */
-.spacer {
-    height: 0;
-}
-
-/** only printed after an exam with an odd page count */
-.blankPage {
-    display: none;
-}
-
-/* --------------------------------------- Print ---------------------------------------------- */
-
 @media print {
-    @page {
-        size: A4 portrait;
-        margin: 12mm;
-    }
-
     :global(.navbar),
     :global(.footer),
     :global(.theme-back-to-top-button),
     :global(.theme-code-block) :global(button),
     :global([class*='buttonGroup']),
     .controls,
-    .title,
-    .hint,
-    .printToggle {
+    .title {
         display: none !important;
     }
 
     .main {
         max-width: none;
         padding: 0;
-    }
-
-    .evaluation {
-        width: 100%;
-    }
-
-    .student {
-        break-before: page;
-        page-break-before: always;
-        border-top: none;
-        padding-top: 0;
-        margin-bottom: 0;
-        &:first-of-type {
-            break-before: auto;
-            page-break-before: auto;
-        }
-        &[data-pad='true'] + .blankPage {
-            display: block;
-            break-before: page;
-            page-break-before: always;
-            padding-top: 120mm;
-            text-align: center;
-            font-style: italic;
-            color: #999;
-        }
-    }
-
-    .spacer {
-        height: var(--print-spacer-height, 0);
-    }
-
-    .cell :global(.theme-code-block) {
-        border-color: #ccc;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
     }
 }

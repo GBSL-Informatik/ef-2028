@@ -6,8 +6,8 @@ import PrintSettings from '@tdev-models/ExamEvaluation/PrintSettings';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
 import Placeholder from '../Placeholder';
-import styles from '../styles.module.scss';
 import Row from './Row';
+import styles from './styles.module.scss';
 
 interface Props {
     task: ExamTask;

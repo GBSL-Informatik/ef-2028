@@ -1,8 +1,8 @@
 import { Exam } from '@tdev-models/ExamEvaluation/Exam';
 import clsx from 'clsx';
 import Placeholder from '../Placeholder';
-import styles from '../styles.module.scss';
 import EditableItem from './EditableItem';
+import styles from './styles.module.scss';
 
 const SolutionEditor = ({ exam }: { exam: Exam }) => {
     return (

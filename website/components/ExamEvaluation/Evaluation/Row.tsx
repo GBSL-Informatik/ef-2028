@@ -2,8 +2,8 @@ import useFindExamDoc from '@tdev-hooks/useFindExamDoc';
 import { ExamItem } from '@tdev-models/ExamEvaluation/Exam';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
-import styles from '../styles.module.scss';
 import StaticItem from './StaticItem';
+import styles from './styles.module.scss';
 
 interface Props {
     item: ExamItem;

@@ -5,7 +5,7 @@ import { ExamItem, highlightLang } from '@tdev-models/ExamEvaluation/Exam';
 import CodeBlock from '@theme/CodeBlock';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
-import styles from '../styles.module.scss';
+import styles from './styles.module.scss';
 
 const Empty = () => <div className={clsx(styles.empty)}>— keine Abgabe —</div>;
 

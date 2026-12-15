@@ -3,6 +3,9 @@ import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
 import styles from './styles.module.scss';
 
+const groupLabel = (group: StudentGroup) =>
+    group.parent ? `${group.parent.name} / ${group.name}` : group.name;
+
 interface Props {
     groups: StudentGroup[];
     value: string;
@@ -16,7 +19,7 @@ const GroupSelect = observer(({ groups, value, onChange }: Props) => (
             <option value="">– Lerngruppe wählen –</option>
             {groups.map((g) => (
                 <option key={g.id} value={g.id}>
-                    {g.parent ? `${g.parent.name} / ${g.name}` : g.name} ({g.students.length})
+                    {groupLabel(g)} ({g.students.length})
                 </option>
             ))}
         </select>
