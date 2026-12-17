@@ -1,7 +1,7 @@
 ---
 page_id: 7c88d36c-9b6d-4e09-bcc1-213fffda0710
-unlisted: true
 ---
+
 import Steps from '@tdev-components/Steps';
 import Grid from '@tdev/pyodide/grid/src/components/Grid';
 
@@ -11,20 +11,7 @@ Wenn die Spieler:in ein Feld auswählt, müssen alle Nachbarszellen überprüft 
 
 Das Aufdecken der Nachbarschaft endet dort, wo ein Feld aufgedeckt wird, das in seiner Nachbarschaft keine gleiche Zahl enthält.
 
-```
-    1   2   3   4   5                           1   2   3   4   5  
-  ---------------------                       ---------------------
-1 | 2 | 4 | 1 | 8 | 8 |                     1 | 2 | 4 | 1 | 8 | 8 |
-  ---------------------                       ---------------------
-2 | 4 | 2 | 8 | 4 | 1 |        S2, Z5       2 |   | 2 | 8 |   | 1 |
-  ---------------------       -------->       ---------------------
-3 | 4 | 4 | 4 | 4 | 2 |                     3 |   |   |   |   | 2 |
-  ---------------------                       ---------------------
-4 | 2 | 8 | 1 | 4 | 1 |                     4 | 2 | 8 | 1 |   | 1 |
-  ---------------------                       ---------------------
-5 | 2 | 4 | 4 | 4 | 4 |                     5 | 2 | X |   |   |   |
-  ---------------------                       ---------------------
-```
+![--width=600px](./images/floodfill-example.webp)
 
 ## Flächen füllen
 Dieses Problem ist ein bekanntes Problem aus der Computergrafik. Es tritt zum Beispiel auf, wenn in einer Rastergrafik eine begrenzte Fläche mit einer bestimmten Farbe gefüllt werden soll.
@@ -36,125 +23,145 @@ Wir lernen dabei eine neue Form von Algorithmen kennen, die **Rekursion**.
 
 Die Grundidee ist folgende:
 
-:::flex{maxWidth=300px margin="0 auto"}
-<Grid gridId="flood-fill" />
-:::
+<Grid 
+    gridId="flood-fill"
+    picture={`
+        xxxxxxxxx
+        x...x...x
+        x.. x...x
+        x..x....x
+        xxx...xxx
+        x....x..x
+        x...x...x
+        x...x...x
+        xxxxxxxxx`
+    }
+    colors={{'.': 'white', 'x': 'black'}}
+    width={300}
+/>
 
 <Steps>
-1. Das grosse Problem "ganze Fläche mit beliebigen Grenzen einfärben" wird zunächst reduziert auf das kleinstmögliche Problem, eine "einzelne Pixel einfärben". Dafür wird eine Funktion programmiert.
+1. Das grosse Problem "ganze Fläche mit beliebigen Grenzen einfärben" wird zunächst reduziert auf das kleinstmögliche Problem, eine "einzelne Pixel einfärben". Dafür wird die Funktion `fill_at` programmiert.
 
-    ```py live_pyo slim
-    from grid import Grid
-    import time
+   ```py live_pyo slim
+   from grid import Grid
+   import time
 
-    board = Grid.from_text('''
-    xxxxxxxxx
-    x...x...x
-    x.. x...x
-    x..x....x
-    xxx...xxx
-    x....x..x
-    x...x...x
-    x...x...x
-    xxxxxxxxx
-    ''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill')
-    board.show()
-    time.sleep(1)
-    ### PRE
-    def fill_at(x, y):
-        board[x][y].color = 'red'
-        board.show()
+   board = Grid.from_text('''
+   xxxxxxxxx
+   x...x...x
+   x.. x...x
+   x..x....x
+   xxx...xxx
+   x....x..x
+   x...x...x
+   x...x...x
+   xxxxxxxxx
+   ''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill')
+   board.show()
+   time.sleep(1)
+   ### PRE
+   def fill_at(x, y):
+       board[x][y].color = 'red'
+       board.show()
 
-    fill_at(4, 4)
-    ```
-2. Diese Funktion wird nun wie folgt ergänzt:  
-    Im Anschluss an das Einfärben des einen Pixels ruft sich die Funktion für die Nachbarpixel selber wieder auf, so dass auch diese eingefärbt werden. Das geht immer so weiter, bis alle Pixel eingefärbt sind.
+   fill_at(4, 4)
+   ```
 
-    ```py live_pyo slim
-    from grid import Grid
-    import time
+2. Die Funktion `fill_at` wird nun wie folgt ergänzt:\
+   Im Anschluss an das Einfärben des einen Pixels ruft sich die Funktion für die Nachbarpixel selber wieder auf, so dass auch diese eingefärbt werden. Das geht immer so weiter, bis alle Pixel eingefärbt sind.
 
-    board = Grid.from_text('''
-    xxxxxxxxx
-    x...x...x
-    x.. x...x
-    x..x....x
-    xxx...xxx
-    x....x..x
-    x...x...x
-    x...x...x
-    xxxxxxxxx
-    ''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill')
-    board.show()
-    time.sleep(1)
-    ### PRE
-    from time import sleep
-    speed = 0.5
+   ```py live_pyo slim
+   from grid import Grid
+   import time
 
-    def fill_at(x, y):
-        if board[y][x].color == 'red' or board[y][x].color == 'black':
-            return
+   board = Grid.from_text('''
+   xxxxxxxxx
+   x...x...x
+   x.. x...x
+   x..x....x
+   xxx...xxx
+   x....x..x
+   x...x...x
+   x...x...x
+   xxxxxxxxx
+   ''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill')
+   board.show()
+   time.sleep(1)
+   ### PRE
+   from time import sleep
+   speed = 0.5
 
-        board[y][x].color = 'red'
-        board.show()
-        sleep(speed)
-        # Rekursiver Aufruf
-        fill_at(x, y + 1)
-        fill_at(x - 1, y)
-        fill_at(x, y - 1)
-        fill_at(x + 1, y)
+   def fill_at(x, y):
+       if board[y][x].color == 'red' or board[y][x].color == 'black':
+           return
 
-    fill_at(4, 4)
-    ```
-3. (zum nachvollziehen) Suchrichtung anzeigen:
-    ```py live_pyo slim
-    from grid import Grid
+       board[y][x].color = 'red'
+       board.show()
+       sleep(speed)
+       # Rekursiver Aufruf
+       fill_at(x, y + 1)
+       fill_at(x - 1, y)
+       fill_at(x, y - 1)
+       fill_at(x + 1, y)
 
-    board = Grid.from_text('''
-    xxxxxxxxx
-    x...x...x
-    x.. x...x
-    x..x....x
-    xxx...xxx
-    x....x..x
-    x...x...x
-    x...x...x
-    xxxxxxxxx
-    ''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill')
-    from time import sleep
-    def fill_at(x, y):
-        if board[y][x].color == 'red' or board[y][x].color == 'black':
-            board.show()
-            sleep(speed)
-            return
+   fill_at(4, 4)
+   ```
 
-        board[y][x].color = 'red'
-        board[y][x].text = 'X'
-        board.show()
-        sleep(speed)
-        board[y][x].text = '↓'
-        fill_at(x, y + 1)
+3. (zum besseren nachvollziehen wird hier noch die Suchrichtung angezeigt)
 
-        board[y][x].text = '←'
-        fill_at(x - 1, y)
+   ```py live_pyo slim
+   from grid import Grid
 
-        board[y][x].text = '↑'
-        fill_at(x, y - 1)
+   board = Grid.from_text('''
+   xxxxxxxxx
+   x...x...x
+   x.. x...x
+   x..x....x
+   xxx...xxx
+   x....x..x
+   x...x...x
+   x...x...x
+   xxxxxxxxx
+   ''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill')
+   from time import sleep
+   def fill_at(x, y):
+       if 'red' in board[y][x].color or board[y][x].color == 'black':
+           board.show()
+           sleep(speed)
+           return
 
-        board[y][x].text = '→'
-        fill_at(x + 1, y)
+       board[y][x].color = 'orangered'
+       board[y][x].text = 'X'
+       board.show()
+       sleep(speed)
+       board[y][x].text = '↓'
+       fill_at(x, y + 1)
 
-        board[y][x].text = ''
-        board.show()
-    board.show()
-    sleep(1)
-    ### PRE
-    speed = 0.5
-    fill_at(4, 4)
-    ```
-    
+       board[y][x].text = '←'
+       fill_at(x - 1, y)
+
+       board[y][x].text = '↑'
+       fill_at(x, y - 1)
+
+       board[y][x].text = '→'
+       fill_at(x + 1, y)
+
+       board[y][x].text = ''
+       board[y][x].color = 'red'
+       board.show()
+   board.show()
+   sleep(1)
+   ### PRE
+   speed = 0.5
+   fill_at(4, 4)
+   ```
+
+   :::insight
+   Ein Feld ist erst dann abschliessend eingefärbt, wenn alle Nachbarsfelder untersucht und ggf. komplett eingefärbt wurden. In der Animation zeigt sich dies, wenn ein Feld keinen Pfeil mehr anzeigt und die Farbe von Orangerot auf Rot wechselt.
+   :::
+
 </Steps>
-
 
 Diese sich selber Aufrufen wird als **Rekursion** bezeichnet.
 
@@ -164,12 +171,53 @@ Es braucht in der Funktion also eine Entscheidung, ob weitere Aufrufe der Funkti
 
 Fehlt diese Abbruchbedingung, oder ist sie falsch formuliert, läuft die Rekursion immer weiter. Die Kette der hängigen Funktionsaufrufe wird immer länger, bis irgendwann der Speicher des Computers aufgebraucht ist. Das ist die grosse Gefahr der Rekursion.
 
-Der hier skizziert Algorithmus heisst Floodfill-Algorithmus. Eine schöne Beschreibung, inkl. Python-Implementierung finden Sie hier: 👉 https://de.wikipedia.org/wiki/Floodfill.
+Der hier skizziert Algorithmus heisst Floodfill-Algorithmus - weiteres zu seinen Anwendungsgebieten und Implementierungen finden Sie hier: [https://de.wikipedia.org/wiki/Floodfill](https://de.wikipedia.org/wiki/Floodfill).
+
+:::aufgabe[Floodfill anpassen]
+<Answer type="state" id="2ed56221-a82a-4740-aec4-c55f4f8379dd" />
+
+Passen Sie den Floodfill-Algorithmus so an, dass zuerst rechts, dann links, dann oben und als letztes unten nach zu füllenden Feldern gesucht wird:
+
+<Grid gridId="flood-fill-rltd" width={300} />
+
+```py live_py id=cce30078-2c5f-44c5-95c0-e8a9f5df1802
+from grid import Grid
+import time
+
+board = Grid.from_text('''
+xxxxxxxxx
+x...x...x
+x.. x...x
+x..x....x
+xxx...xxx
+x....x..x
+x...x...x
+x...x...x
+xxxxxxxxx
+''', {'.': 'white', 'x': 'black'}, grid_id='flood-fill-rltd')
+board.show()
+time.sleep(1)
+### PRE
+from time import sleep
+speed = 0.5
+
+def fill_at(x, y):
+    if board[y][x].color == 'red' or board[y][x].color == 'black':
+        return
+
+    board[y][x].color = 'red'
+    board.show()
+    sleep(speed)
+    # todo: rekursiv auffüllen
+
+fill_at(4, 4)
+```
+:::
 
 :::aufgabe[Aufgabe]
-<Answer type="state" id="4381ff3c-8d51-4921-baba-9a62565bc4ea" />
+<Answer type="state" id="664b8234-c3e4-4332-a402-05c14fd85597" />
 
-Studieren Sie den Abschnitt "Rekursive Implementierung" im Artikel und entscheiden Sie, welche der beiden Varianten für das NumTrip Spiel benötigt wird. Passen Sie dann die vorgeschlagene Python-Implementierung auf Ihre Situation im NumTrip-Spiel an.
+Implementieren Sie das löschen von Nachbarszellen in Numtrip nach dem Vorbild des obigen Floodfill-Algorithmus.
 
-**Wichtig**: Vorerst "löschen" wir nur den Zelleninhalt aller Zellen Nachbarszellen (und deren Nachbarszellen), die denselben Zahlenwert enthalten wie die ausgewählte Zelle.
+**Wichtig**: Vorerst "löschen" wir nur den Zelleninhalt aller Zellen Nachbarszellen (und deren Nachbarszellen), die denselben Zahlenwert enthalten wie die ausgewählte Zelle. Das Herunterfallen der Lücken behandeln wir aber noch nicht heute.
 :::
