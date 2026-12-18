@@ -184,7 +184,7 @@ Passen Sie den Floodfill-Algorithmus so an, dass zuerst rechts, dann links, dann
 
 <Grid gridId="flood-fill-rltd" width={300} />
 
-```py live_py id=cce30078-2c5f-44c5-95c0-e8a9f5df1802
+```py live_pyo id=cce30078-2c5f-44c5-95c0-e8a9f5df1802
 from grid import Grid
 import time
 
@@ -206,8 +206,7 @@ from time import sleep
 speed = 0.5
 
 def fill_at(x, y):
-    if board[y][x].color == 'red' or board[y][x].color == 'black':
-        return
+    # todo: Abbruchbedingung
 
     board[y][x].color = 'red'
     board.show()
