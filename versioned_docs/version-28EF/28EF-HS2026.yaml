@@ -82,7 +82,7 @@
 - cells:
     - 18.12.2026
     - "Game: Numtrip"
-    - Felder Zusammenfügen, rekursive Funktionen, Gravitation Numtrip
+    - Felder Zusammenfügen, rekursive Funktionen
 - cells:
     - 25.12.2026
     - Winterferien
@@ -102,22 +102,16 @@
   type: holiday
   icon: mdiPineTreeVariantOutline
 - cells:
-    - 15.01.2027
+    - 20.01.2027
     - Notenschluss EF
-    -
+    - Gravitation Numtrip
   type: event
   icon: mdiFlagCheckered
 - cells:
-    - 20.01.2027
-    - Programmieren
-    - 🚧
-- cells:
     - 22.01.2027
     - Programmieren
-    - 🚧
+    - Wiederholungsprüfung praktischer Teil Programmieren
 - cells:
     - 29.01.2027
     - Programmieren
-    - Abgabe Projekt
-  type: test
-  icon: mdiNumeric1BoxOutline
+    - Numtrip
