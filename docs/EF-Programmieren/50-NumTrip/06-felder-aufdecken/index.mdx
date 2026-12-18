@@ -4,6 +4,7 @@ page_id: 7c88d36c-9b6d-4e09-bcc1-213fffda0710
 
 import Steps from '@tdev-components/Steps';
 import Grid from '@tdev/pyodide/grid/src/components/Grid';
+import Restricted from '@tdev-components/documents/Restricted';
 
 # Nachbarzellen kombinieren
 
@@ -13,7 +14,10 @@ Das Aufdecken der Nachbarschaft endet dort, wo ein Feld aufgedeckt wird, das in 
 
 ![--width=600px](./images/floodfill-example.webp)
 
+<Restricted id="b974d096-d95e-43ed-a7d6-5d121828f913">
+
 ## Flächen füllen
+
 Dieses Problem ist ein bekanntes Problem aus der Computergrafik. Es tritt zum Beispiel auf, wenn in einer Rastergrafik eine begrenzte Fläche mit einer bestimmten Farbe gefüllt werden soll.
 
 Gesucht ist also ein Algorithmus, welcher diese Problem löst.
@@ -221,3 +225,5 @@ Implementieren Sie das löschen von Nachbarszellen in Numtrip nach dem Vorbild d
 
 **Wichtig**: Vorerst "löschen" wir nur den Zelleninhalt aller Zellen Nachbarszellen (und deren Nachbarszellen), die denselben Zahlenwert enthalten wie die ausgewählte Zelle. Das Herunterfallen der Lücken behandeln wir aber noch nicht heute.
 :::
+
+</Restricted>
